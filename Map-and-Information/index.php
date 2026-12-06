@@ -1,29 +1,35 @@
 <?php
+$infoFile   = __DIR__ . '/includes/information.php';
 $configFile = __DIR__ . '/includes/config.php';
-if (file_exists($configFile)) {
-    require_once $configFile;
-} else {
-    $shop = [
-        'name'       => 'Tidlen - ติดเล่น บอร์ดเกมคาเฟ่',
-        'subtitle'   => 'แหล่งรวมบอร์ดเกมและเครื่องดื่มบรรยากาศเป็นกันเอง ในเมืองโคราช',
-        'address'    => 'เลขที่ 665/6 อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา 30000',
-        'hours'      => 'เปิดบริการทุกวัน: 13:00 - 00:00 น.',
-        'phone'      => '094 957 3027',
-        'phone_link' => '0949573027',
-        'facebook'   => 'https://www.facebook.com/share/1CKD8CnjEz/',
-        'map_link'   => 'https://maps.app.goo.gl/KG9EGtRnAQKGNBtG6',
-        'map_embed'  => 'https://maps.google.com/maps?q=Tidlen+%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99+%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%AA%E0%B8%B5%E0%B8%A1%E0%B8%B2&t=&z=16&ie=UTF8&iwloc=&output=embed'
-    ];
-// ลิงก์เชื่อมไปหน้าอื่น 4 รายการ (มุมขวาบนของ Header) 
-    $nav_links = [
-        ['label' => 'หน้าแรก',        'href' => '####'],
-        ['label' => 'บอร์ดเกม',       'href' => '####'],
-        ['label' => 'เมนูเครื่องดื่ม', 'href' => '####'],
-        ['label' => 'ติดต่อเรา',       'href' => 'index.php'],
-    ];
 
-    $current_page = basename($_SERVER['PHP_SELF']);
+if (file_exists($infoFile)) {
+    require_once $infoFile;
+} elseif (file_exists($configFile)) {
+    require_once $configFile;
 }
+
+$shop = $shop ?? [
+    'name'       => 'Tidlen - ติดเล่น บอร์ดเกมคาเฟ่',
+    'subtitle'   => 'บอร์ดเกมคาเฟ่ มทส. ประตู 4',
+    'address'    => 'เลขที่ 665/6 อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา 30000',
+    'hours'      => 'เปิดบริการทุกวัน: 13:00 - 24:00 น.',
+    'phone'      => '094-957-3027',
+    'phone_link' => '0949573027',
+    'facebook'   => 'https://www.facebook.com/share/1CKD8CnjEz/',
+    'instagram'  => 'https://www.instagram.com/tidlen_boardgame/',
+    'map_link'   => 'https://maps.app.goo.gl/KG9EGtRnAQKGNBtG6',
+    'map_embed'  => 'https://maps.google.com/maps?q=Tidlen+%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99+%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%AA%E0%B8%B5%E0%B8%A1%E0%B8%B2&t=&z=16&ie=UTF8&iwloc=&output=embed'
+];
+
+// ใส่ลิงค์
+$nav_links = $nav_links ?? [
+    ['label' => 'หน้าแรก',   'href' => '#'],
+    ['label' => 'บอร์ดเกม',  'href' => '#'],
+    ['label' => 'จองโต๊ะ',   'href' => '#'],
+    ['label' => 'ติดต่อเรา', 'href' => 'index.php'],
+];
+
+$current_page = $current_page ?? basename($_SERVER['PHP_SELF'] ?? 'index.php');
 
 $page_title = 'แผนที่และที่ตั้งร้าน - ' . $shop['name'];
 $headerFile = __DIR__ . '/includes/header.php';
@@ -51,11 +57,11 @@ if (file_exists($headerFile)) {
             :root {
                 --primary-brown: #6F4E37;
                 --primary-brown-dark: #583d2b;
-                --bg-white: #FFFFFF;
-                --bg-soft: #FAF8F6;
+                --bg-main: #F0E8DF;
+                --bg-soft: #E7DDD1;
                 --text-dark: #2C2C2C;
                 --text-muted: #666666;
-                --border-light: #EAE4DF;
+                --border-light: #DFD4C7;
                 --radius-lg: 14px;
                 --radius-md: 10px;
                 --radius-sm: 8px;
@@ -64,7 +70,7 @@ if (file_exists($headerFile)) {
             html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 130px; }
             body {
                 font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-                background-color: var(--bg-white);
+                background-color: var(--bg-main);
                 color: var(--text-dark);
                 line-height: 1.65;
                 min-height: 100dvh;
@@ -96,12 +102,13 @@ if (file_exists($headerFile)) {
                 flex: 1 0 auto; width: 100%; max-width: 1140px;
                 margin: clamp(1.25rem, 3vw, 2.25rem) auto;
                 padding: 0 calc(1rem + env(safe-area-inset-right)) 0 calc(1rem + env(safe-area-inset-left));
+                background-color: var(--bg-main);
             }
             .map-layout {
                 display: grid; grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.65fr);
-                gap: clamp(1.25rem, 2.5vw, 2rem); background: var(--bg-white); border: 1px solid var(--border-light);
+                gap: clamp(1.25rem, 2.5vw, 2rem); background: var(--bg-main); border: 1px solid var(--border-light);
                 border-radius: var(--radius-lg); padding: clamp(1.15rem, 2.5vw, 2rem);
-                box-shadow: 0 4px 20px rgba(111, 78, 55, 0.06); align-items: stretch;
+                box-shadow: 0 4px 20px rgba(111, 78, 55, 0.08); align-items: stretch;
             }
             .info-panel { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
             .info-title { font-size: clamp(1.1rem, 2vw, 1.28rem); font-weight: 600; color: var(--primary-brown); margin-bottom: 1.15rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--border-light); }
@@ -119,12 +126,12 @@ if (file_exists($headerFile)) {
             .btn:active { transform: scale(0.99); }
             .btn-primary { background-color: var(--primary-brown); color: #FFFFFF; }
             .btn-primary:hover { background-color: var(--primary-brown-dark); }
-            .btn-outline { background-color: var(--bg-white); color: var(--primary-brown); border: 1.5px solid var(--primary-brown); }
+            .btn-outline { background-color: var(--bg-main); color: var(--primary-brown); border: 1.5px solid var(--primary-brown); }
             .btn-outline:hover { background-color: var(--bg-soft); }
             .map-wrapper { width: 100%; height: 100%; min-height: 420px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); background-color: var(--bg-soft); }
             .map-wrapper iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
             footer {
-                flex-shrink: 0; text-align: center;
+                flex-shrink: 0; text-align: center; background-color: var(--bg-main);
                 padding: 1.5rem calc(1rem + env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
                 color: var(--text-muted); font-size: 0.86rem; border-top: 1px solid var(--border-light); margin-top: 2rem;
             }
@@ -144,7 +151,7 @@ if (file_exists($headerFile)) {
                 header p { display: none; }
                 .action-buttons {
                     position: sticky; bottom: calc(0.5rem + env(safe-area-inset-bottom));
-                    background: rgba(255, 255, 255, 0.96); padding-top: 0.5rem; border-radius: var(--radius-sm); z-index: 5;
+                    background: rgba(240, 232, 223, 0.96); padding-top: 0.5rem; border-radius: var(--radius-sm); z-index: 5;
                 }
             }
         </style>
@@ -155,7 +162,7 @@ if (file_exists($headerFile)) {
         <div class="header-inner">
             <nav class="top-nav" aria-label="เมนูหลัก">
                 <?php foreach ($nav_links as $item): ?>
-                    <?php $is_active = ($item['href'] !== '####' && $current_page === basename($item['href'])); ?>
+                    <?php $is_active = ($item['href'] !== '#' && $item['href'] !== '####' && $current_page === basename($item['href'])); ?>
                     <a href="<?= htmlspecialchars($item['href']) ?>"<?= $is_active ? ' class="active"' : '' ?>>
                         <?= htmlspecialchars($item['label']) ?>
                     </a>
@@ -204,14 +211,25 @@ if (file_exists($headerFile)) {
                             </a>
                         </p>
                     </div>
+
+                    <?php if (!empty($shop['instagram'])): ?>
+                        <div class="info-item">
+                            <span class="info-label">Instagram</span>
+                            <p class="info-value">
+                                <a href="<?= htmlspecialchars($shop['instagram']) ?>" target="_blank" rel="noopener noreferrer">
+                                    @tidlen_boardgame
+                                </a>
+                            </p>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="action-buttons">
                     <a href="<?= htmlspecialchars($shop['map_link']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        เปิดนำทางใน Google Maps
+                        เปิดใน Google Maps
                     </a>
                     <a href="tel:<?= htmlspecialchars($shop['phone_link']) ?>" class="btn btn-outline">
-                        โทรสอบถามเส้นทาง
+                        โทรสอบถาม
                     </a>
                 </div>
             </div>
