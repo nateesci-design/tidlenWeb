@@ -16,7 +16,7 @@
                 <li><a href="home.html">หน้าหลัก</a></li>
                 <li><a href="#home">รายการบอร์ดเกม</a></li>
                 <li><a href="#reserve">จองโต๊ะ</a></li>
-                <li><a href="#home">แผนที่ร้าน</a></li>
+                <li><a href="Map-and-Information/index.php">แผนที่ร้าน</a></li>
 
         </ul>
     </nav>
@@ -24,11 +24,12 @@
 
 <body>
     <div class="model1">
-        <span>โต๊ะกำลังรอคุณอยู่!!</span>
+        <span> โต๊ะกำลังรอคุณอยู่!!</span>
         <h1 >จองโต๊ะ แล้วมาเล่นกันน</h1>
         <span>เลือกเวลากับมุมโปรดของคุณ แล้วเราจะเตรียมโต๊ะเอาไว้ให้</span>
     </div>
-
+<div class="booking-layout">
+    
     <div class="porcess">
         <div class="HES">
             <h2>เลือกเวลาและโต๊ะ</h2>
@@ -39,13 +40,88 @@
             <h4>วันที่ต้องการจอง</h4>
             <div class="date">
                 <input type="date" id="bookingDate">
+                
+            </div>
+                
+            <div class="time-select">
+                <h4>เลือกเวลา</h4>
+                <span>เวลาที่ว่างสำหรับวันที่เลือก</span>
+                <div class="time-options">
+                    <button class="time-btn">ทั้งวัน</button>
+                    <button class="time-btn" data-time="13:00">13:00</button>
+                    <button class="time-btn" data-time="14:00">14:00</button>
+                    <button class="time-btn" data-time="15:00">15:00</button>
+                     <button class="time-btn" data-time="16:00">16:00</button>
+                    <button class="time-btn" data-time="17:00">17:00</button>
+                    <button class="time-btn" data-time="18:00">18:00</button> 
+                    <button class="time-btn" data-time="19:00">19:00</button>
+                    <button class="time-btn" data-time="20:00">20:00</button>
+                    <button class="time-btn" data-time="21:00">21:00</button> 
+                    <button class="time-btn" data-time="22:00">22:00</button>
+                    <button class="time-btn" data-time="23:00">23:00</button>
+                    <button class="time-btn" data-time="24:00">24:00</button>
+                 </div>
             </div>
         </div>
+
+        <div class="room">
+
+            <button class="table table-1" data-table="T1">
+                T1
+            </button>
+
+            <button class="table table-2" data-table="T2">
+                T2
+            </button>
+
+            <div class="sofa"><h4>sofa</h4></div>
+
+            <div class="tv"><h4>Tv</h4></div>
+
+            <button class="table table-3" data-table="T3">
+            T3
+            </button>
+
+            <button class="table table-4" data-table="T4">
+                T4
+            </button>
+
+            <div class="door"><h4>Door</h4></div>
+
+
+        </div>
+
+        <div class="Next">
+            <button class="nextbutton" id="confirmBooking"><h2>ยืนยันการจองโต๊ะ → </h2></button>
+        </div>
+
     </div>
-   
+
+    <div class="conform">
+       <div class="Be">
+         <h2>สรุปการจอง</h2>
+         <span>ข้อมูลของการจองโต๊ะ</span>
+       </div>
+
+       <div class="TableRe">
+            <div class = "Detali"> 
+                <Div class="retable" id="retable">
+                    <p>โต๊ะ</p>
+                </Div>
+                <Div class="retable" id="date">
+                    <p>วันที่</p>
+                </Div>
+                 <Div class="retable" id="Time">
+                    <p>เวลา</p>
+                </Div>
+            </div>
+       </div>
+    </div>
+</div>
 
     <footer></footer>
-</body>
+
+<script src="main.js"></script></body>
 
 <footer>
     
