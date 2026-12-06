@@ -18,7 +18,7 @@ if (file_exists($configFile)) {
     $nav_links = [
         ['label' => 'หน้าแรก',        'href' => '####'],
         ['label' => 'บอร์ดเกม',       'href' => '####'],
-        ['label' => 'เมนูเครื่องดื่ม', 'href' => '####'],
+        ['label' => 'จองโต๊ะ', 'href' => '####'],
         ['label' => 'ติดต่อเรา',       'href' => 'index.php'],
     ];
 
