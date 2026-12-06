@@ -1,6 +1,10 @@
 <?php
+$infoFile   = __DIR__ . '/includes/information.php';
 $configFile = __DIR__ . '/includes/config.php';
-if (file_exists($configFile)) {
+
+if (file_exists($infoFile)) {
+    require_once $infoFile;
+} elseif (file_exists($configFile)) {
     require_once $configFile;
 }
 
@@ -12,14 +16,15 @@ $shop = $shop ?? [
     'phone'      => '094-957-3027',
     'phone_link' => '0949573027',
     'facebook'   => 'https://www.facebook.com/share/1CKD8CnjEz/',
+    'instagram'  => 'https://www.instagram.com/tidlen_boardgame/',
     'map_link'   => 'https://maps.app.goo.gl/KG9EGtRnAQKGNBtG6',
     'map_embed'  => 'https://maps.google.com/maps?q=Tidlen+%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99+%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%AA%E0%B8%B5%E0%B8%A1%E0%B8%B2&t=&z=16&ie=UTF8&iwloc=&output=embed'
 ];
 
 $nav_links = $nav_links ?? [
-    ['label' => 'หน้าแรก',  'href' => '#'],
-    ['label' => 'บอร์ดเกม', 'href' => '#'],
-    ['label' => 'จองโต๊ะ',  'href' => '#'],
+    ['label' => 'หน้าแรก',   'href' => '#'],
+    ['label' => 'บอร์ดเกม',  'href' => '#'],
+    ['label' => 'จองโต๊ะ',   'href' => '#'],
     ['label' => 'ติดต่อเรา', 'href' => 'index.php'],
 ];
 
@@ -155,7 +160,7 @@ if (file_exists($headerFile)) {
         <div class="header-inner">
             <nav class="top-nav" aria-label="เมนูหลัก">
                 <?php foreach ($nav_links as $item): ?>
-                    <?php $is_active = ($item['href'] !== '####' && $current_page === basename($item['href'])); ?>
+                    <?php $is_active = ($item['href'] !== '#' && $item['href'] !== '####' && $current_page === basename($item['href'])); ?>
                     <a href="<?= htmlspecialchars($item['href']) ?>"<?= $is_active ? ' class="active"' : '' ?>>
                         <?= htmlspecialchars($item['label']) ?>
                     </a>
@@ -204,11 +209,22 @@ if (file_exists($headerFile)) {
                             </a>
                         </p>
                     </div>
+
+                    <?php if (!empty($shop['instagram'])): ?>
+                        <div class="info-item">
+                            <span class="info-label">Instagram</span>
+                            <p class="info-value">
+                                <a href="<?= htmlspecialchars($shop['instagram']) ?>" target="_blank" rel="noopener noreferrer">
+                                    @tidlen_boardgame
+                                </a>
+                            </p>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="action-buttons">
                     <a href="<?= htmlspecialchars($shop['map_link']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        เปิดนใน Google Maps
+                        เปิดใน Google Maps
                     </a>
                     <a href="tel:<?= htmlspecialchars($shop['phone_link']) ?>" class="btn btn-outline">
                         โทรสอบถาม
