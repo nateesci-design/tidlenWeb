@@ -1,6 +1,17 @@
 const timeButtons = document.querySelectorAll(".time-btn");
 
 let selectedTime = [];
+let bookingData = {
+    date: null,
+    time: null,
+    tables: []
+};
+
+const dateInput = document.getElementById("bookingDates")
+
+dateInput.addEventListener("change", () => {
+    bookingData.date = dateInput.value;
+});
 
 
 timeButtons.forEach(button => {
@@ -11,14 +22,13 @@ timeButtons.forEach(button => {
 
         button.classList.add("active");
 
-        console.log("เวลาที่เลือก:", button.dataset.time);
-        selectedTime.push(button.dataset.time);
+        bookingData.time = button.dataset.time;
     });
 });
 
 const tables = document.querySelectorAll(".table");
 
-const selectedTables = document.getElementById("selectedTables");
+const selectedTables = document.getElementById("realtable");
 
 const confirmBooking = document.getElementById("confirmBooking");
 
@@ -31,7 +41,6 @@ tables.forEach(table => {
         const tableID = table.dataset.table;
       
 
-        // ถ้าเลือกอยู่แล้ว ให้ยกเลิก
         if (selected.includes(tableID)) {
 
             selected = selected.filter(id => id !== tableID);
@@ -40,17 +49,13 @@ tables.forEach(table => {
 
         } else {
 
-            selected.push(tableID);
+            bookingData.tables.push(tableID);
 
             table.classList.add("selected");
 
         }
 
-        // แสดงโต๊ะที่เลือก
-        selectedTables.textContent =
-            selected.length > 0
-                ? selected.join(", ")
-                : "ยังไม่ได้เลือก";
+       
 
     });
 
@@ -58,11 +63,55 @@ tables.forEach(table => {
 
 confirmBooking.addEventListener("click", () => {
 
-    if (selected.length === 0) {
-        alert("กรุณาเลือกโต๊ะก่อน");
+    if (!bookingData.date){
+        Swal.fire({
+        title: "เกิดข้อผิดพลาด!",
+        text: "กรุณาเลือกวันที่ก่อน",
+        icon: "error",
+        confirmButtonText: "ตกลง"});
+        return;
+
+    }
+
+     if (!bookingData.time){
+        Swal.fire({
+        title: "เกิดข้อผิดพลาด!",
+        text: "กรุณาเลือกเวลาก่อน",
+        icon: "error",
+        confirmButtonText: "ตกลง"});
+        return;
+
+    }
+
+
+    if (bookingData.tables.length === 0) {
+        Swal.fire({
+        title: "เกิดข้อผิดพลาด!",
+        text: "กรุณาเลือกโต๊ะก่อน",
+        icon: "error",
+        confirmButtonText: "ตกลง"});
         return;
     }
 
-    alert("คุณเลือกโต๊ะ: " + selected.join(", "));
+    Swal.fire({
+    title: "จองโต๊ะสำเร็จ!",
+    text: "ขอบคุณที่ใช้บริการ",
+    icon: "success",
+    confirmButtonText: "ตกลง"
+});
+
+    /* this is a text value for html*/
+
+document.getElementById("realtable").textContent = bookingData.tables.join(", ")
+document.getElementById("redate").textContent = bookingData.date
+
+if (bookingData.time == "all-day"){
+    document.getElementById("reTime").textContent = "ทั้งวัน";
+    console.log("Test");
+} else {
+document.getElementById("reTime").textContent = bookingData.time + " น.";
+
+}
 
 });
+

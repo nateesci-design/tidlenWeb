@@ -39,7 +39,7 @@
         <div class="Time">
             <h4>วันที่ต้องการจอง</h4>
             <div class="date">
-                <input type="date" id="bookingDate">
+                <input type="date" id="bookingDates">
                 
             </div>
                 
@@ -47,7 +47,7 @@
                 <h4>เลือกเวลา</h4>
                 <span>เวลาที่ว่างสำหรับวันที่เลือก</span>
                 <div class="time-options">
-                    <button class="time-btn">ทั้งวัน</button>
+                    <button class="time-btn" data-time="all-day">ทั้งวัน</button>
                     <button class="time-btn" data-time="13:00">13:00</button>
                     <button class="time-btn" data-time="14:00">14:00</button>
                     <button class="time-btn" data-time="15:00">15:00</button>
@@ -105,22 +105,32 @@
 
        <div class="TableRe">
             <div class = "Detali"> 
-                <Div class="retable" id="retable">
+                <Div class="retable">
                     <p>โต๊ะ</p>
+                    <hr>
+                    <h5 id="realtable"> 
+                    </h5>
                 </Div>
-                <Div class="retable" id="date">
+                <Div class="retable" >
                     <p>วันที่</p>
+                    <h5 id="redate"> 
+                    </h5>
                 </Div>
-                 <Div class="retable" id="Time">
+                 <Div class="retable">
                     <p>เวลา</p>
+                    <h5  id="reTime">
+                    </h5>
                 </Div>
             </div>
+       </div>
+       <div class="buttomCom">
+        <h4>ชำระเงินที่หน้าร้าน</h4>
        </div>
     </div>
 </div>
 
     <footer></footer>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="main.js"></script></body>
 
 <footer>
