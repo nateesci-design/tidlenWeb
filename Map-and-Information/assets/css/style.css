@@ -1,11 +1,11 @@
 :root {
     --primary-brown: #6F4E37;
     --primary-brown-dark: #583d2b;
-    --bg-white: #FFFFFF;
-    --bg-soft: #FAF8F6;
+    --bg-main: #F0E8DF;
+    --bg-soft: #E7DDD1;
     --text-dark: #2C2C2C;
     --text-muted: #666666;
-    --border-light: #EAE4DF;
+    --border-light: #DFD4C7;
     --radius-lg: 14px;
     --radius-md: 10px;
     --radius-sm: 8px;
@@ -27,7 +27,7 @@ html {
 
 body {
     font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-white);
+    background-color: var(--bg-main);
     color: var(--text-dark);
     line-height: 1.65;
     min-height: 100dvh;
@@ -128,24 +128,25 @@ header p {
     line-height: 1.4;
 }
 
-/* พื้นที่เนื้อหาหลักธีมสีขาว */
+/* พื้นที่เนื้อหาหลักพื้นหลัง #F0E8DF */
 main.container {
     flex: 1 0 auto;
     width: 100%;
     max-width: 1140px;
     margin: clamp(1.25rem, 3vw, 2.25rem) auto;
     padding: 0 calc(1rem + env(safe-area-inset-right)) 0 calc(1rem + env(safe-area-inset-left));
+    background-color: var(--bg-main);
 }
 
 .map-layout {
     display: grid;
     grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.65fr);
     gap: clamp(1.25rem, 2.5vw, 2rem);
-    background: var(--bg-white);
+    background: var(--bg-main);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-lg);
     padding: clamp(1.15rem, 2.5vw, 2rem);
-    box-shadow: 0 4px 20px rgba(111, 78, 55, 0.06);
+    box-shadow: 0 4px 20px rgba(111, 78, 55, 0.08);
     align-items: stretch;
 }
 
@@ -235,7 +236,7 @@ main.container {
 }
 
 .btn-outline {
-    background-color: var(--bg-white);
+    background-color: var(--bg-main);
     color: var(--primary-brown);
     border: 1.5px solid var(--primary-brown);
 }
@@ -267,6 +268,7 @@ main.container {
 footer {
     flex-shrink: 0;
     text-align: center;
+    background-color: var(--bg-main);
     padding:
         1.5rem
         calc(1rem + env(safe-area-inset-right))
@@ -331,7 +333,7 @@ footer {
     .action-buttons {
         position: sticky;
         bottom: calc(0.5rem + env(safe-area-inset-bottom));
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(240, 232, 223, 0.96);
         padding-top: 0.5rem;
         padding-bottom: 0.25rem;
         border-radius: var(--radius-sm);
