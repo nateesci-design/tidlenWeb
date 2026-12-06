@@ -8,7 +8,7 @@ if (file_exists($configFile)) {
         'subtitle'   => 'บอร์ดเกมคาเฟ่ มทส. ประตู 4',
         'address'    => 'เลขที่ 665/6 อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา 30000',
         'hours'      => 'เปิดบริการทุกวัน: 13:00 - 00:00 น.',
-        'phone'      => '094 957 3027',
+        'phone'      => '094-957-3027',
         'phone_link' => '0949573027',
         'facebook'   => 'https://www.facebook.com/share/1CKD8CnjEz/',
         'map_link'   => 'https://maps.app.goo.gl/KG9EGtRnAQKGNBtG6',
