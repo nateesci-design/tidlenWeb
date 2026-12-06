@@ -1,0 +1,428 @@
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Boardgames List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-[#F0E8DF] text-stone-900">
+    <header class="fixed top-0 z-50 w-full bg-[#6F4E37] backgdrop-blur-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex item-center shrink-0">
+                <span class="text-m text-white font-large">รายการบอร์ดเกม</span>
+            </div>
+            <div class="hidden sm:block flex-1 max-w-md ml-auto">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="ค้นหาบอร์ดเกม"
+                        class="w-full pl-10 pr-9 py-2 bg-stone-50/80 border border-stone-200/80 rounded-full text-sm text-stone-900 placeholder-stone-400 focus:bg-white"
+                    >
+                    <button id="clear-search-desktop" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700" aria-label="Clear search">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="catalog" class="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16">
+        <div>
+            <h1 class="text-3xl sm:text-4xl font-semiblod  tetx-stone-900">รายการบอร์ดเกม</h1>
+            <p class="text-m sm:text-xl text-stone-600">เลือกชมบอร์ดเกมและค้นหาเหมที่สนในได้เลย!</p>
+        </div>
+        <br>
+        <div>
+            <p class="text-m text-stone-600">
+                พบทั้งหมด <span id="show-count" class="font-bold">0</span>
+            </p>
+        </div>
+        <div id="game-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
+    </main>
+
+    <section
+        id="fullscreen-detail"
+        aria-hidden="true"
+        class="hidden fixed inset-0 z-40 w-screen h-screen overflow-y-auto bg-stone-50 pt-16 pb-40"
+    >
+        <!--ซ้าย-->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 items-start">
+            <div id="fs-visual" class="lg:col-span-5 h-72 sm:h-96 lg:h-[calc(100vh-8rem)] bg-white rounded-2xl border border-stone-200 flex items-center justify-center p-6"></div>
+
+            <!--ขวา-->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
+                <div>
+                    <h1 id="fs-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900"></h1>
+                    <p id="fs-tagline" class="text-m sm:text-base text-stone-500 mt-1.5"></p>
+                </div>
+
+                <div class="flex flex-wrap item-center gap-6 text-m text-stone-600 py-4 border-y border-stone-100">
+                    <span class="inline-flex item-center gap-2">
+                        <i data-lucide="users" class="w-4 h-4 text-stone-500"></i>
+                        <span id="fs-players"></span>
+                    </span>
+                    <span class="inline-flex item-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-stone-500"></i>
+                        <span id="fs-duration"></span>
+                    </span>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-s font-semibold uppercase tracking-wider text-stone-500">รายละเอียด</h2>
+                    <p id="fs-description" class="text-sm sm:text-base leading-relaxed text-stone-800"></p>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <h3 class="text-s font-semibold uppercase tracking-wider text-stone-500">กติกา</h3>
+                    <p id="fs-rule" class="text-sm sm:text-base leading-relaxed text-stone-800"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-28 sm:bottom-24 left-0 right-0 flex justify-center px-6 py-3">
+            <button
+                id="back-to-list-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-200 text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 active:scale-[0.99] transition cursor-pointer"
+            >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>ย้อนกลับ</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        const game = [
+            {
+                id: 'werewolf',
+                title: 'Werewolf (Ultimate Werewolf / แวร์วูฟ)',
+                tagline: 'ปาร์ตี้ / บลัฟ / จิตวิทยา',
+                players: '5-75 คน (นิยมเล่น 6-20 คน)',
+                duration: '15-90 นาที',
+                image: 'images.jpg',
+                description:
+                    'หมู่บ้านแห่งหนึ่งถูกฝูงมนุษย์หมาป่าแฝงตัวเข้ามา ชาวบ้านต้องสืบหาและโหวตกำจัดหมาป่าให้หมด ส่วนหมาป่าต้องเนียนเป็นชาวบ้านและค่อยๆ ล่าชาวบ้านในยามค่ำคืน',
+                rule: 'ผู้ดำเนินเกมแจกการ์ดบทบาทลับให้ทุกคน เกมสลับระหว่าง กลางคืน (ทุกคนหลับตา ผู้ดำเนินเกมเรียกบทบาทพิเศษ เช่น หมาป่าเลือกเหยื่อ, ผู้หยั่งรู้ส่องคน) และ กลางวัน (ทุกคนตื่น ปรึกษาถกเถียงกล่าวหากัน และโหวตเลือกผู้ต้องสงสัยออก 1 คน) ชาวบ้านจะชนะโดยการกำจัดหมาป่าจนหมด หมาป่าชนะโดยการกำจัดชาวบ้านให้เหลือเท่าจำนวนหมาป่าที่ยังรอดชืวิตอยู่',
+            },
+            {
+                id: 'dice-throne',
+                title: 'Dice Throne (ไดซ์ โธรน)',
+                tagline: 'ทอยเต๋า / ต่อสู้ / กลยุทธ์การ์ด',
+                players: '2-6 คน',
+                duration: '20-45 นาที',
+                image: 'images(1).jpg',
+                description:
+                    'ผู้เล่นสวมบทบาทเป็นฮีโร่ที่มีพลังพิเศษเฉพาะตัว ใช้ลูกเต๋า 5 ลูกสร้างคอมโบโจมตี ป้องกัน และใช้การ์ดอัปเกรดความสามารถเพื่อลดพลังชีวิต (HP) ของคู่ต่อสู้ให้เหลือ 0',
+                rule: 'แต่ละเทิร์นผู้เล่นจั่วการ์ด ทอยลูกเต๋าได้สูงสุด 3 ครั้งเพื่อทำสัญลักษณ์ให้ตรงตามตารางสกิลบนกระดานฮีโร่ ใช้ CP (Combat Points) เล่นการ์ดแอ็กชันหรืออัปเกรดสกิล แล้วโจมตีหรือตั้งรับตามผลเต๋า ผู้ที่ยืนหยัดเป็นคนสุดท้ายชนะ',
+            },
+            {
+                id: 'splendor',
+                title: 'Splendor (ค้าเพชร)',
+                tagline: 'วางแผน / บริหารทรัพยากร / ครอบครัว',
+                players: '2-4 คน',
+                duration: '20-40 นาที',
+                image: 'images(2).jpg',
+                description:
+                    'ผู้เล่นรับบทเป็นพ่อค้าอัญมณียุคเรเนซองส์ คอยเก็บเหรียญอัญมณี ซื้อเหมืองและร้านค้าเพื่อสร้างรายได้ถาวร ดึงดูดขุนนาง และทำคะแนนให้ถึงเป้าหมายก่อนใคร',
+                rule: 'ในตาของตน ผู้เล่นเลือกทำ 1 อย่างจาก 3 ตัวเลือก ได้แก่ หยิบเหรียญอัญมณี (ต่างสี 3 เหรียญ หรือสีเดียวกัน 2 เหรียญหากกองมีตั้งแต่ 4 เหรียญขึ้นไป), จองการ์ด 1 ใบพร้อมรับเหรียญทอง (ใช้แทนสีอื่นได้) หรือจ่ายเหรียญซื้อการ์ดบนโต๊ะ/ที่จองไว้ การ์ดที่ซื้อแล้วจะลดต้นทุนการซื้อการ์ดใบถัดไป เมื่อมีคะแนนครบ 15 แต้มขึ้นไปและจบรอบนั้น คนคะแนนสูงสุดชนะ',
+            },
+            {
+                id: 'sheriff-of-nottingham',
+                title: 'Sheriff of Nottingham (ผู้ตรวจการแห่งนอตทิงแฮม)',
+                tagline: 'บลัฟ / ต่อรอง / ปาร์ตี้',
+                players: '3-5 คน',
+                duration: '45-60 นาที',
+                image: 'images(3).jpg',
+                description:
+                    'ผู้เล่นสวมบทบาทเป็นพ่อค้าที่ต้องนำสินค้าเข้าเมืองนอตทิงแฮม โดยมี "ผู้ตรวจการ" คอยตรวจค้น ผู้เล่นสามารถโกหกซุกซ่อนสินค้าเถื่อนใส่ถุงแล้วติดสินบนหรือหว่านล้อมผู้ตรวจการเพื่อทำกำไรสูงสุด',
+                rule: 'พ่อค้าเลือกการ์ดสินค้า 1-5 ใบใส่ถุงผ้าปิดผนึก แล้วประกาศต่อผู้ตรวจการว่าข้างในคืออะไรและมีกี่ใบ (จะพูดจริงหรือโกหกก็ได้) ผู้ตรวจการเลือกว่าจะปล่อยผ่านหรือเปิดตรวจ หากพ่อค้าโกหกแล้วถูกจับได้ พ่อค้าต้องจ่ายค่าปรับและริบของเถื่อน แต่หากผู้ตรวจการตรวจผิด ผู้ตรวจการต้องจ่ายค่าชดเชยให้พ่อค้า สลับตำแหน่งผู้ตรวจการไปเรื่อยๆ แล้วนับคะแนนรวมจากสินค้า เหรียญ และโบนัส',
+            },
+            {
+                id: 'codenames',
+                title: 'Codenames (โค้ดเนม)',
+                tagline: 'ปาร์ตี้ / บลัฟ / จิตวิทยา',
+                players: '4-8 คน (นิยมเล่น 6 คน)',
+                duration: '15-30 นาที',
+                image: 'images(4).jpg',
+                description:
+                    'ผู้เล่นแบ่งเป็น 2 ทีม แต่ละทีมมี "หัวหน้าสายลับ" 1 คนและ "สายลับ" หลายคน หัวหน้าสายลับต้องให้คำใบ้เป็นคำเดียวเพื่อให้สายลับของตนเดารหัสตัวแทนของทีมให้ถูกต้องก่อนอีกทีม',
+                rule: 'บนโต๊ะมีการ์ดรหัส 25 ใบ แต่ละใบแทนสายลับของทีมสีแดง, ทีมสีน้ำเงิน, พลเรือน หรือฆาตกร หัวหน้าสายลับดูการ์ดรหัสที่กำหนดให้ทีมตนแล้วให้คำใบ้เป็นคำเดียวพร้อมตัวเลขบอกจำนวนการ์ดที่เกี่ยวข้อง สายลับต้องเดาการ์ดรหัสตามคำใบ้ หากเดาผิดจะจบเทิร์นทันที ทีมที่เดารหัสสายลับครบก่อนชนะ แต่หากเดาถึงฆาตกร ทีมที่เดาผิดจะแพ้ทันที',
+            },
+            {
+                id: 'avalon',
+                title: 'Avalon (อวาลอน / The Resistance: Avalon)',
+                tagline: 'ปาร์ตี้ / บลัฟ / ตรรกะ',
+                players: '5-10 คน',
+                duration: '20-45 นาที',
+                image: 'OIP.webp',
+                description:
+                    'ศึกชิงไหวพริบระหว่างฝ่ายอัศวินของกษัตริย์อาร์เธอร์กับสมุนของมอร์เดร็ดที่แฝงตัวเข้ามา ฝ่ายดีต้องทำภารกิจให้สำเร็จ 3 ครั้ง ส่วนฝ่ายร้ายต้องแอบทำให้ภารกิจล่มหรือลอบสังหารเมอร์ลินให้ได้',
+                rule: 'แต่ละรอบหัวหน้าทีมเสนอรายชื่อผู้ร่วมภารกิจ คนทั้งวงโหวตเห็นชอบหรือคัดค้าน หากผ่าน ผู้ที่ถูกเลือกจะลงการ์ด "สำเร็จ" หรือ "ล้มเหลว" ลับๆ (ฝ่ายดีลงได้เฉพาะสำเร็จ ส่วนฝ่ายร้ายเลือกได้) หากมีใบล้มเหลวตามเกณฑ์ภารกิจนั้นจะล้มเหลว ฝ่ายที่ทำภารกิจสำเร็จครบ 3 ครั้งชนะ แต่หากฝ่ายร้ายลอบสังหารเมอร์ลินได้ก่อน ฝ่ายร้ายชนะ',
+            },
+            {
+                id: 'coup',
+                title: 'Coup (คูปรัฐประหาร)',
+                tagline: 'บลัฟ / กลยุทธ์ / การ์ดเกม',
+                players: '2-6 คน',
+                duration: '15-30 นาที',
+                image: 'images(5).jpg',
+                description:
+                    'ในเมืองที่เต็มไปด้วยการคอร์รัปชัน ผู้เล่นแต่ละคนมีการ์ดตัวละครคว่ำอยู่ 2 ใบ ใช้เหรียญและพลังตัวละครเพื่อกำจัดคู่แข่งให้หมด โดยมีจุดเด่นคือ "อ้างสกิลตัวละครไหนก็ได้แม้ไม่มีการ์ดใบนั้นในมือ"',
+                rule: 'ในตาของตน ผู้เล่นเลือกทำแอ็กชัน เช่น เก็บเหรียญ หรือใช้ความสามารถตัวละคร (เช่น ดยุกเก็บ 3 เหรียญ, มือสังหารจ่าย 3 เหรียญสั่งตัดหัวเป้าหมาย) ผู้เล่นอื่นสามารถ "ท้าทาย" ว่าผู้เล่นไม่ได้ถือตัวละครนั้นจริง หากท้าถูกคนโกหกเสียการ์ด 1 ใบ แต่ถ้าท้าผิดคนท้าเสียการ์ดแทน ใครเสียการ์ดครบ 2 ใบจะตกรอบ',
+            },
+            {
+                id: 'exploding-kittens',
+                title: 'Exploding Kittens (เหมียวระเบิด)',
+                tagline: 'ปาร์ตี้ / วัดดวง / การ์ดเกม',
+                players: '2-5 คน',
+                duration: '10-20 นาที',
+                image: 'OIP(1).webp',
+                description:
+                    'คล้ายรัสเซียนรูเล็ตต์ฉบับแมวเหมียว ผู้เล่นผลัดกันจั่วการ์ดจากกองกลาง หากจั่วเจอการ์ด "เหมียวระเบิด" และไม่มีการ์ดปลดชนวนจะระเบิดตกรอบทันที',
+                rule: 'ก่อนจั่วการ์ดจบเทิร์น ผู้เล่นสามารถเล่นการ์ดคอมโบหรือการ์ดช่วยเหลือได้ตามต้องการ เช่น แอบดู 3 ใบบนสุด, สับกอง, ข้ามเทิร์นโดยไม่ต้องจั่ว, หรือบังคับให้เพื่อนจั่วแทน แล้วจึงจั่วการ์ด 1 ใบ หากเจอการ์ด "เหมียวระเบิด" จะตกรอบทันที ยกเว้นมีการ์ดปลดชนวน คนที่รอดเป็นคนสุดท้ายชนะ',
+            },
+            {
+                id: 'dixit',
+                title: 'Dixit (ดิกซ์อิท)',
+                tagline: 'ปาร์ตี้ / จินตนาการ / ครอบครัว',
+                players: '3-8 คน',
+                duration: '15-40 นาที',
+                image: 'OIP(2).webp',
+                description:
+                    'เกมการ์ดภาพศิลปะสุดเหนือจริง ผู้เล่นต้องใบ้คำหรือวลีจากภาพในมือให้ "พอดีคำ" คือให้บางคนเดาถูก แต่ไม่ใช่ทุกคนและไม่ใช่ไม่มีใครเดาถูกเลย',
+                rule: 'ผู้เล่าเรื่องเลือกการ์ด 1 ใบแล้วพูดคำใบ้ ผู้เล่นคนอื่นเลือกการ์ดในมือที่เข้ากับคำใบ้นั้นส่งมา 1 ใบ จากนั้นนำการ์ดทั้งหมดมาสับรวมกันแล้วเปิดเรียงให้ทุกคนโหวตลับว่าใบไหนเป็นของผู้เล่าเรื่อง คะแนนจะแจกตามความแม่นยำและจำนวนผู้ที่หลงกลโหวตการ์ดหลอก หากผู้เล่าเรื่องทำให้ทุกคนเดาถูกหรือไม่มีใครเดาถูกเลย ผู้เล่าเรื่องจะไม่ได้คะแนน แต่ผู้เล่นคนอื่นจะได้คะแนนแทน',
+            },
+            {
+                id: 'catan',
+                title: 'Catan (คาทาน)',
+                tagline: 'วางแผน / บริหารทรัพยากร / ต่อรอง',
+                players: '3-4 คน',
+                duration: '60-90 นาที',
+                image: 'OIP(3).webp',
+                description:
+                    'ผู้เล่นตั้งรกรากบนเกาะคาทาน สร้างถนน บ้าน และเมือง เก็บทรัพยากร 5 ชนิด (ไม้ อิฐ ข้าวสาลี แกะ แร่) เจรจาแลกของกับเพื่อน และชิงแต้มชัยชนะให้ถึง 10 แต้มก่อนใคร',
+                rule: 'เริ่มเทิร์นด้วยการทอยลูกเต๋า 2 ลูก ผู้ที่มีบ้านหรือเมืองติดช่องทรัพยากรที่มีหมายเลขตรงกับผลเต๋าจะได้รับทรัพยากรนั้น จากนั้นผู้เล่นสามารถเจรจาแลกเปลี่ยนทรัพยากรกับผู้เล่นอื่นหรือธนาคาร แล้วนำทรัพยากรไปสร้างถนน บ้าน อัปเกรดเป็นเมือง หรือซื้อการ์ดพัฒนา ผู้เล่นคนที่ถึง 10 แต้มก่อนชนะ',
+            },
+            {
+                id: 'pandemic',
+                title: 'Pandemic (แพนเดมิก)',
+                tagline: 'ร่วมมือกัน / วางแผน / บริหารความเสี่ยง',
+                players: '2-4 คน',
+                duration: '45-60 นาที',
+                image: 'OIP(4).webp',
+                description:
+                    'ผู้เล่นทุกคนเป็นทีมแพทย์และผู้เชี่ยวชาญที่ต้องร่วมมือกันเดินทางรอบโลก ควบคุมการแพร่ระบาดของเชื้อโรค 4 สี และคิดค้นยารักษาให้สำเร็จก่อนที่โรคจะระบาดหนักเกินควบคุม',
+                rule: 'แต่ละเทิร์นผู้เล่นทำได้ 4 แอ็กชัน (เดิน/บินข้ามเมือง, สร้างศูนย์วิจัย, รักษาเชื้อโรค, แลกการ์ดเมืองเมื่ออยู่เมืองเดียวกัน หรือใช้การ์ด 5 ใบสีเดียวกันที่ศูนย์วิจัยเพื่อค้นพบยารักษา) จากนั้นจั่วการ์ดผู้เล่น 2 ใบ และจั่วการ์ดแพร่เชื้อวางลูกบาศก์โรคเพิ่ม ทีมชนะเมื่อพบยารักษาครบ 4 ชนิด และแพ้หากโรคระบาดเกินขีดจำกัดหรือการ์ดผู้เล่นหมดกอง',
+            },
+            {
+                id: 'spyfall',
+                title: 'Spyfall (สปายฟอลล์)',
+                tagline: 'ปาร์ตี้ / บลัฟ / ถาม-ตอบ',
+                players: '3-8 คน',
+                duration: '10-20 นาที',
+                image: 'images(6).jpg',
+                description:
+                    'ทุกคนรู้ว่าตอนนี้อยู่ที่สถานที่ใดยกเว้น "สายลับ" คนเดียวที่ไม่รู้ สายลับต้องเนียนถาม-ตอบเพื่อสืบให้ได้ว่าสถานที่นั้นคือที่ไหน ขณะที่คนอื่นต้องจับพิรุธว่าใครคือสายลับ',
+                rule: 'แจกการ์ดสถานที่ให้ทุกคนยกเว้นสายลับ ผู้เล่นผลัดกันถามคำถาม 1 ข้อกับใครก็ได้ในวงเพื่อให้รู้ว่าอีกฝ่ายรู้สถานที่จริงไหม โดยห้ามถามตรงเกินไปจนสายลับเดาได้ สายลับชนะหากทายสถานที่ถูกหรือหมดเวลาโดยไม่ถูกจับได้ ส่วนผู้เล่นอื่นชนะหากโหวตจับสายลับได้ถูกต้อง',
+            },
+        ];
+
+        function renderGameImage(game, extraClasses = ''){
+            const fallbackUrl = `https://placehold.co/800x600/e7e5e4/44403c?text=${encodeURIComponent(game.title)}`;
+            return `
+                <img
+                    src="${game.image}"
+                    alt="${game.title}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                    class="w-full h-full transition duration-300 ${extraClasses}"
+                />
+                `;
+        }
+
+        function applyDetailImageFit(){
+            const imgEl = document.querySelector('#fs-visual img');
+            if (!imgEl) return;
+
+            imgEl.classList.remove('object-cover');
+            imgEl.classList.add('object-contain', 'p-3');
+        }
+
+        const gridEl = document.getElementById('game-grid');
+        const fullscreenEl = document.getElementById('fullscreen-detail');
+        let backBtn;
+        let footerEl;
+
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            }   catch (error) {
+                console.error('เกิดข้อผิดพลาดในการสร้างไอคอน Lucide:', error);
+            }
+        }
+
+        ///การ์ดเกม
+        function renderCards(){
+            try{
+                gridEl.innerHTML = game.map((game) =>`
+                    <article
+                        data-id="${game.id}"
+                        tabindex="0"
+                        role="button"
+                        aria-label="เปิดรายละเอียดเต็มหน้าจอ ${game.title}"
+                        class="game-card group cursor-pointer bg-white rounded-xl border border-stone-200 hover:border-stone-300 hover:shadow-md transition overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-stone-400"
+                    >
+                        <div class="relative h-64 bg-stone-100 overflow-hidden">
+                            ${renderGameImage(game, 'object-contain group-hover:scale-105')}
+                        </div>
+
+                        <div class="p-5 border-t border-stone-100 flex-1 flex flex-col justify-between gap-4">
+                            <div class="space-y-2">
+                                <h2 class="text-lg font-bold tracking-tight text-stone-900 group-hover:text-stone-700">
+                                    ${game.title}
+                                </h2>
+
+                                <p class="text-sm text-stone-500">
+                                    ${game.tagline}
+                                </p>
+                            </div>
+
+                            <div class="flex item-center gap-4 text-xs text-stone-500 pt-1">
+                                <span class="inline-flex item-center gap-1.5">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-stone-400"></i>
+                                    <span>${game.players}</span>
+                                </span>
+                                <span class="inline-flex item-center gap-1.5">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-stone-400"></i>
+                                    <span>${game.duration}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+                document.getElementById('show-count').textContent = game.length;
+
+                refreshIcons();
+
+                document.querySelectorAll('.game-card').forEach((card) => {
+                    card.addEventListener('click', () => openFullscreenDetail(card.dataset.id));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openFullscreenDetail(card.dataset.id);
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการแสดงรายการ:', error);
+                gridEl.innerHTML = `
+                    <div class="col-span-full p-6 bg-white border-stone-200 rounded-xl text-center text-m text-stone-600">
+                        ไม่สามารถแสดงรายการได้ในขณะนี้
+                    </div>
+                `;
+            }
+        }
+
+        ///รายละเอียดเต็ม
+        function openFullscreenDetail(gameId) {
+            try {
+                const selectedGame = game.find((item) => item.id === gameId);
+                if (!selectedGame) return;
+
+                document.getElementById('fs-visual').innerHTML = renderGameImage(selectedGame);
+                applyDetailImageFit();
+                document.getElementById('fs-title').textContent = selectedGame.title;
+                document.getElementById('fs-tagline').textContent = selectedGame.tagline;
+                document.getElementById('fs-players').textContent = selectedGame.players;
+                document.getElementById('fs-duration').textContent = selectedGame.duration;
+                document.getElementById('fs-description').textContent = selectedGame.description;
+                document.getElementById('fs-rule').textContent = selectedGame.rule;
+
+                document.body.classList.add('overflow-hidden');
+                footerEl.classList.remove('mt-8');
+                footerEl.style.position = 'fixed';
+                footerEl.style.bottom = '0';
+                footerEl.style.left = '0';
+                footerEl.style.right = '0';
+                footerEl.style.zIndex = '50';
+                fullscreenEl.scrollTop = 0;
+                fullscreenEl.classList.remove('hidden');
+                fullscreenEl.setAttribute('aria-hidden', 'false');
+                refreshIcons();
+            }catch (error) {
+                console.error('เกิดข้อผิดพลาดในการเปิดรายละเอียด', error);
+            }
+        }
+
+        function closeFullscreenDetail() {
+            fullscreenEl.classList.add('hidden');
+            fullscreenEl.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+            footerEl.style.position = '';
+            footerEl.style.bottom = '';
+            footerEl.style.left = '';
+            footerEl.style.right = '';
+            footerEl.style.zIndex = '';
+            footerEl.classList.add('mt-8');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            backBtn = document.getElementById('back-to-list-btn');
+            footerEl = document.getElementById('site-footer');
+
+            backBtn.addEventListener('click', closeFullscreenDetail);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !fullscreenEl.classList.contains('hidden')) {
+                    closeFullscreenDetail();
+                }
+            });
+
+            renderCards();
+        });
+    </script>
+
+    <footer id="site-footer" class="border-t border-stone-100 bg-white mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+            <div class="flex items-center gap-2 text-stone-700 font-medium">
+                <span class="w-2 h-2 rounded-full bg-stone-900"></span>
+                <span>Tidlen — คิดเล่น บอร์ดเกมคาเฟ่</span>
+            </div>
+            <p>© 2026 Tidlen — คิดเล่น บอร์ดเกมคาเฟ่. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
