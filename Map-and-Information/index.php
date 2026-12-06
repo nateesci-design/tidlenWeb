@@ -208,10 +208,10 @@ if (file_exists($headerFile)) {
 
                 <div class="action-buttons">
                     <a href="<?= htmlspecialchars($shop['map_link']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        เปิดนำทางใน Google Maps
+                        เปิดนใน Google Maps
                     </a>
                     <a href="tel:<?= htmlspecialchars($shop['phone_link']) ?>" class="btn btn-outline">
-                        โทรสอบถามเส้นทาง
+                        โทรสอบถาม
                     </a>
                 </div>
             </div>
