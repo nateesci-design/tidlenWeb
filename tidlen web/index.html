@@ -35,13 +35,13 @@
 </head>
 
 <body class="bg-[#F0E8DF] text-stone-900">
-    <header class="fixed top-0 z-50 w-full bg-[#6F4E37] backgdrop-blur-sm">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header class="fixed top-0 z-50 w-full bg-[#6F4E37] backdrop-blur-sm">
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex item-center shrink-0">
                 <span class="text-m text-white font-large">รายการบอร์ดเกม</span>
             </div>
-            <div class="hidden sm:block flex-1 max-w-md ml-auto">
-                <div class="relative">
+            <div class="flex flex-1 min-w-0 max-w-md ml-3 sm:ml-auto">
+                <div class="relative w-full">
                     <i data-lucide="search" class="w-4 h-4 text-stone-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input
                         type="search"
@@ -49,12 +49,33 @@
                         placeholder="ค้นหาบอร์ดเกม"
                         class="w-full pl-10 pr-9 py-2 bg-stone-50/80 border border-stone-200/80 rounded-full text-sm text-stone-900 placeholder-stone-400 focus:bg-white"
                     >
-                    <button id="clear-search-desktop" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700" aria-label="Clear search">
+                    <button id="clear-search-desktop" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700" aria-label="ล้างคำค้นหา">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                 </div>
             </div>
+            <button
+                id="hamburger-Btn"
+                aria-label="เปิดเมนู"
+                aria-controls="navMenu"
+                aria-expanded="false"
+                class="group flex ml-3 h-6 w-8 shrink-0 flex-col justify-between cursor-pointer"
+            >
+                <span class="block h-[3px] w-full rounded bg-white transition-transform duration-200"></span>
+                <span class="block h-[3px] w-full rounded bg-white transition-opacity duration-200"></span>
+                <span class="block h-[3px] w-full rounded bg-white transition-transform duration-200"></span>
+            </button>
+            <nav
+                id="navMenu"
+                class="hidden absolute right-4 sm:right-6 top-full mt-2 w-60 max-w-[calc(100vw-2rem)] flex-col gap-4 rounded-xl border border-stone-200 bg-[#6F4E37] px-6 py-4 shadow-lg"
+            >
+                <a href="#" class="text-stone-300 hover:text-white">หน้าหลัก</a>
+                <a href="#" class="text-stone-300 hover:text-white">รายการบอร์ดเกม</a>
+                <a href="#" class="text-stone-300 hover:text-white">จองโต๊ะ</a>
+                <a href="#" class="text-stone-300 hover:text-white">เกี่ยวกับ</a>
+            </nav>
         </div>
+        
     </header>
     <main id="catalog" class="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16">
         <div>
@@ -74,7 +95,7 @@
     <section
         id="fullscreen-detail"
         aria-hidden="true"
-        class="hidden fixed inset-0 z-40 w-screen h-screen overflow-y-auto bg-stone-50 pt-16 pb-40"
+        class="hidden fixed inset-0 z-40 w-screen h-screen overflow-y-auto bg-[#F0E8DF] pt-16 pb-40"
     >
         <!--ซ้าย-->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 items-start">
@@ -256,8 +277,79 @@
                     'ทุกคนรู้ว่าตอนนี้อยู่ที่สถานที่ใดยกเว้น "สายลับ" คนเดียวที่ไม่รู้ สายลับต้องเนียนถาม-ตอบเพื่อสืบให้ได้ว่าสถานที่นั้นคือที่ไหน ขณะที่คนอื่นต้องจับพิรุธว่าใครคือสายลับ',
                 rule: 'แจกการ์ดสถานที่ให้ทุกคนยกเว้นสายลับ ผู้เล่นผลัดกันถามคำถาม 1 ข้อกับใครก็ได้ในวงเพื่อให้รู้ว่าอีกฝ่ายรู้สถานที่จริงไหม โดยห้ามถามตรงเกินไปจนสายลับเดาได้ สายลับชนะหากทายสถานที่ถูกหรือหมดเวลาโดยไม่ถูกจับได้ ส่วนผู้เล่นอื่นชนะหากโหวตจับสายลับได้ถูกต้อง',
             },
+            {
+                id: 'unstable-unicorns',
+                title: 'Unstable Unicorns (อันสเตเบิล ยูนิคอร์น)',
+                tagline: 'การ์ดเกม / กลยุทธ์ / ปาร์ตี้',
+                players: '2-8 คน',
+                duration: '30-45 นาที',
+                image: 'images(7).jpg',
+                description:
+                    'เกมการ์ดยูนิคอร์นที่เต็มไปด้วยการหักหลัง ใช้การ์ดเวทมนตร์ การ์ดอัปเกรด และการ์ดดาวน์เกรดทำลายคอกของเพื่อนพร้อมสะสมยูนิคอร์นให้ครบตามจำนวนที่กำหนด',
+                rule: 'ในแต่ละเทิร์นผู้เล่นจั่วการ์ด 1 ใบ เล่นการ์ดได้ 1 ใบ (เช่น วางยูนิคอร์นเข้าคอก, ใช้เวทมนตร์ทำลายของคู่แข่ง, หรือติดการ์ดแสบๆ ใส่คนอื่น) แล้วทิ้งการ์ดให้เหลือไม่เกินขีดจำกัด ใครรวบรวมยูนิคอร์นในคอกได้ครบตามจำนวนที่กำหนดก่อนชนะ',
+            },
+            {
+                id: 'mogel-motte',
+                title: 'Mogel Motte (โมเกล ม็อตเต้)',
+                tagline: 'การ์ดเกม / กลยุทธ์ / ปาร์ตี้',
+                players: '3-5 คน',
+                duration: '15-30 นาที',
+                image: 'images(8).jpg',
+                description:
+                    'เกมการ์ดสุดป่วนที่อนุญาตให้ผู้เล่นแอบทิ้งการ์ดลงพื้น ซ่อนไว้ หรือทำเนียนแอบทิ้งโดยไม่ให้ "ผู้คุม" จับได้ แต่ถ้าโดนจับได้จะโดนลงโทษหนัก',
+                rule: 'ผู้เล่นผลัดกันลงการ์ดตามกติกาปกติ แต่สามารถใช้วิธีแอบทิ้งการ์ดในมือให้เนียนที่สุด หากมีคนสังเกตเห็นและตะโกนจับได้ คนโกงต้องเก็บการ์ดกลับขึ้นมือและรับการ์ดเพิ่ม ใครทิ้งการ์ดในมือหมดก่อนชนะ',
+            },
+            {
+                id: 'war-of-the-three-kingdoms',
+                title: 'War of the Three Kingdoms (WTK / ยุทธพิชัยสามก๊ก)',
+                tagline: 'บลัฟ / กลยุทธ์ / การ์ดเกม',
+                players: '3-10 คน',
+                duration: '30-60 นาที',
+                image: 'OIP(5).webp',
+                description:
+                    'เกมการ์ดธีมสามก๊กสุดคลาสสิกที่ต่อยอดระบบการเล่นมาจากเกม BANG! ผู้เล่นรับบทเป็นขุนพลสามก๊กที่มีสกิลเฉพาะตัว ภายใต้บทบาทลับ 4 ฝ่าย ได้แก่ ฮ่องเต้ (เปิดเผยตัว), ขุนนางผู้ภักดี (ช่วยฮ่องเต้), กบฏ (โค่นฮ่องเต้) และ คนทรยศ (กำจัดทุกคนให้เหลือฮ่องเต้คนสุดท้ายแล้วค่อยสังหาร)',
+                rule: 'ผู้เล่นเปิดการ์ดขุนพลเพื่อรับพลังชีวิต (HP) และสกิลพิเศษ จากนั้นรับการ์ดบทบาทลับ (ยกเว้นฮ่องเต้ที่หงายการ์ดและได้ HP เพิ่ม 1 หน่วย) ในแต่ละเทิร์นผู้เล่นจั่วการ์ด 2 ใบ เล่นการ์ดโจมตี (ฆ่า), ป้องกัน (หลบ), ฟื้นฟู (ท้อ), การ์ดกลยุทธ์ หรือสวมใส่อาวุธ/ม้าเพื่อเพิ่มระยะโจมตี ฝ่ายที่ทำตามเงื่อนไขของบทบาทตนสำเร็จจะเป็นผู้ชนะ',
+            },
+            {
+                id: 'bang',
+                title: 'BANG! (ปัง! / เกมดวลปืนคาวบอย)',
+                tagline: 'ปาร์ตี้ / บลัฟ / การ์ดเกม',
+                players: '4-7 คน',
+                duration: '20-40 นาที',
+                image: 'OIP(6).webp',
+                description:
+                    'เกมดวลปืนธีมคาวบอยตะวันตกที่เป็นต้นฉบับของเกมแนวซ่อนบทบาทยิงกัน ผู้เล่นสวมบทบาทเป็นตัวละครคาวบอยที่มีความสามารถเฉพาะตัว พร้อมบทบาทลับ ได้แก่ นายอำเภอ (Sheriff), ผู้ช่วยนายอำเภอ (Deputy), โจรนอกกฎหมาย (Outlaw) และ คนทรยศ (Renegade) ต้องสืบว่าใครอยู่ฝ่ายไหนผ่านการกระทำและการยิงปืนใส่กัน',
+                rule: 'นายอำเภอเปิดเผยบทบาทและเริ่มเล่นก่อน ส่วนคนอื่นปิดบทบาทไว้เป็นความลับ ในแต่ละเทิร์นผู้เล่นจั่วการ์ด 2 ใบ จากนั้นสามารถเล่นการ์ดเพื่อสวมใส่อาวุธ (กำหนดระยะยิง), ขี่ม้า (เพิ่ม/ลดระยะห่างระหว่างผู้เล่น), ฟื้นพลังชีวิตด้วยเบียร์, หรือใช้การ์ด BANG! ยิงใส่ผู้เล่นที่อยู่ในระยะ ฝ่ายใดกำจัดเป้าหมายตามบทบาทได้ครบก่อนจะเป็นผู้ชนะ',
+            },
         ];
 
+        ///search menu
+        const searchInput = document.getElementById('search-input');
+        const clearSearchButton = document.getElementById('clear-search-desktop');
+
+        ///navbar
+        const hamburgerBtn = document.getElementById('hamburger-Btn');
+        const navMenu = document.getElementById('navMenu');
+        const lines = hamburgerBtn.querySelectorAll('span');
+
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = navMenu.classList.contains('hidden');
+            navMenu.classList.toggle('hidden', !isOpen);
+            navMenu.classList.toggle('flex', isOpen);
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+            hamburgerBtn.setAttribute('aria-label', isOpen ? 'ปิดเมนู' : 'เปิดเมนู');
+
+            /// แปลงขีด 3 ขีดเป็นกากบาท (X) ตอนเปิดเมนู
+            lines[0].classList.toggle("translate-y-[10.5px]", isOpen);
+            lines[0].classList.toggle("rotate-45", isOpen);
+
+            lines[1].classList.toggle("opacity-0", isOpen);
+
+            lines[2].classList.toggle("-translate-y-[10.5px]", isOpen);
+            lines[2].classList.toggle("-rotate-45", isOpen);
+        });
+
+        ///
         function renderGameImage(game, extraClasses = ''){
             const fallbackUrl = `https://placehold.co/800x600/e7e5e4/44403c?text=${encodeURIComponent(game.title)}`;
             return `
@@ -295,9 +387,17 @@
         }
 
         ///การ์ดเกม
-        function renderCards(){
+        function renderCards(searchTerm = '') {
             try{
-                gridEl.innerHTML = game.map((game) =>`
+                const normalizedSearch = searchTerm.trim().toLocaleLowerCase();
+                const filteredGames = game.filter((item) =>
+                    [item.title, item.tagline, item.players, item.duration]
+                        .some((value) => value.toLocaleLowerCase().includes(normalizedSearch))
+                );
+
+                document.getElementById('show-count').textContent = filteredGames.length;
+                gridEl.innerHTML = filteredGames.length
+                    ? filteredGames.map((game) =>`
                     <article
                         data-id="${game.id}"
                         tabindex="0"
@@ -332,8 +432,8 @@
                             </div>
                         </div>
                     </article>
-                `).join('');
-                document.getElementById('show-count').textContent = game.length;
+                `).join('')
+                    : '<p class="col-span-full rounded-xl bg-white p-6 text-center text-stone-600">ไม่พบเกมที่ตรงกับคำค้นหา</p>';
 
                 refreshIcons();
 
@@ -404,6 +504,16 @@
             footerEl = document.getElementById('site-footer');
 
             backBtn.addEventListener('click', closeFullscreenDetail);
+            searchInput.addEventListener('input', () => {
+                renderCards(searchInput.value);
+                clearSearchButton.classList.toggle('hidden', searchInput.value.length === 0);
+            });
+            clearSearchButton.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchButton.classList.add('hidden');
+                renderCards();
+                searchInput.focus();
+            });
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && !fullscreenEl.classList.contains('hidden')) {
